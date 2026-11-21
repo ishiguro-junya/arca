@@ -65,6 +65,7 @@
 - [show-me](https://github.com/humanlayer/skills/tree/main/plugins/show-me/skills/show-me/)
 - [skill-doctor](https://github.com/warpdotdev/common-skills/tree/main/.agents/skills/skill-doctor/)
 - [stop-ai-slop-jp](https://github.com/iKora128/stop-ai-slop-jp/)
+- [ui-taste](https://www.skills.sh/site/uizze.sh/ui-taste)
 - [unslop](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop/)
 - [vercel/next.js](https://github.com/vercel/next.js/tree/canary/skills/)
 - [visual-explainer](https://github.com/nicobailon/visual-explainer/)
