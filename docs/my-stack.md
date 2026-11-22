@@ -74,6 +74,7 @@
 ## 🔌 MCP
 
 - [draw.io MCP](https://github.com/jgraph/drawio-mcp/)
+- [MDN MCP](https://developer.mozilla.org/en-US/mcp)
 - [Next.js DevTools MCP](https://github.com/vercel/next-devtools-mcp/)
 - [OpenAI Developer Docs MCP](https://developers.openai.com/mcp/)
 - [shadcn MCP](https://ui.shadcn.com/docs/mcp/)
