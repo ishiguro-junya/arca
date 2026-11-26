@@ -21,6 +21,7 @@
 - [Agent Toolkit for AWS](https://github.com/aws/agent-toolkit-for-aws/)
 - [Azure Skills](https://github.com/microsoft/azure-skills/)
 - [Azure DevOps](https://azure.microsoft.com/products/devops/)
+- [Codex for Claude Code](https://github.com/openai/codex-plugin-cc/)
 - [Google Cloud Well-Architected](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-well-architected/)
 - [Modern Go Guidelines](https://github.com/JetBrains/go-modern-guidelines/)
 - [Ponytail](https://github.com/DietrichGebert/ponytail/)
