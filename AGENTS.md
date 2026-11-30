@@ -41,7 +41,8 @@ Follow explicit user instructions, then these guidelines, then skill guidance, s
   Avoid routine full-tree listings, full-file dumps, and disabling ignore rules; when no matches are found, check the search scope and exclusions before broadening the search.
 - Use verified file paths and resolve relative paths against the command's working directory.
 - Do not use shell special variables such as `path` or `PATH` as temporary variables.
-- When a repository's documentation and its existing code disagree, follow the conventions used in the existing code, and in your final reply point out each inconsistency you found between the documentation and the code.
+- When repository documentation, including AGENTS.md, conflicts with existing code conventions, follow the existing conventions unless the requested change explicitly requires a different approach.
+  In your final reply, report each discrepancy you found, including any updated specification the implementation has yet to satisfy.
 - Before adding complexity for a speculative or vanishingly unlikely race or security edge case, explain the concrete failure mode, likelihood, and complexity cost to the user and get their buy-in.
   Do not silently expand scope for theoretical robustness.
 - Validate external input at system boundaries, then rely on types and established invariants internally instead of repeating equivalent checks.
