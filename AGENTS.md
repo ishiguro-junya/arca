@@ -128,7 +128,9 @@ Follow explicit user instructions, then these guidelines, then skill guidance, s
   Include brief reproduction steps and observed results alongside the attachments so reviewers can identify the changes and verify the expected behavior.
 - To attach local images or videos to pull request bodies or comments, use `--attach` with `gh pr create`, `gh pr edit`, or `gh pr comment`, following the [official documentation](https://docs.github.com/ja/github-cli/github-cli/attaching-files-with-github-cli).
   Do not use browser automation or computer use to upload these attachments unless the user explicitly requests it.
-- Do not merge a pull request unless the user explicitly requests it.
+- Merge pull requests only with explicit authorization from the user.
+  When an agreed deployment requires a merge, request any missing authorization as soon as the repository and destination branch are known, even before the pull request exists.
+  Continue independent work while waiting and use the authorization once the required checks pass.
 
 ### Code Review
 
