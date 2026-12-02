@@ -14,6 +14,7 @@
 - [Cloudflare AI Gateway](https://developers.cloudflare.com/ai-gateway/)
 - [LiteLLM](https://docs.litellm.ai/)
 - [OpenAI API](https://developers.openai.com/)
+- [OpenRouter](https://openrouter.ai/)
 - [Vercel AI Gateway](https://vercel.com/ai-gateway/)
 
 ## 🧩 Plugin
