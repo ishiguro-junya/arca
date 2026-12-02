@@ -142,4 +142,6 @@ Follow explicit user instructions, then these guidelines, then skill guidance, s
   Keep comments approved for posting in a pending review with an empty review body unless the user explicitly requests submission.
 - Add review comments inline on the relevant lines whenever possible.
   Phrase review comments as natural suggestions, such as “It may be better to ...”.
-- When reviewing again, fetch the latest pull request head and check existing comment replies and resolution status before reporting new issues; avoid resolved or duplicate findings.
+- When reviewing a pull request with existing review threads, fetch the latest head and check thread replies and resolution status before reporting findings.
+  Resolve open threads after verifying that the latest head fully addresses the reported issue.
+  Avoid reporting resolved or duplicate findings.
