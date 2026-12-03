@@ -17,77 +17,149 @@
 - [OpenRouter](https://openrouter.ai/)
 - [Vercel AI Gateway](https://vercel.com/ai-gateway/)
 
-## 🧩 Plugin
+## 🧩 Plugins・Skills・MCP
+
+> [!NOTE]
+> Anthropic's `pdf` and `skill-creator` are excluded because they conflict with built-in skills.\
+> Custom skills from private repositories are excluded from this list.
+
+### Plugin Catalogs
+
+- [openai/plugins](https://github.com/openai/plugins/)
+
+### Skill Catalogs
+
+- [anthropics/skills](https://github.com/anthropics/skills/)
+- [openai/skills](https://github.com/openai/skills/)
+
+### Agent Integration
+
+- [Codex for Claude Code](https://github.com/openai/codex-plugin-cc/)
+
+### Skill Discovery
+
+- [find-skills](https://github.com/vercel-labs/skills/tree/main/skills/find-skills/)
+
+### Skill Evaluation
+
+- [skill-doctor](https://github.com/warpdotdev/common-skills/tree/main/.agents/skills/skill-doctor/)
+
+### Software Engineering
+
+- [Azure DevOps](https://azure.microsoft.com/products/devops/)
+- [gh-stack](https://github.com/github/gh-stack/tree/main/skills/gh-stack/)
+- [mattpocock/skills](https://github.com/mattpocock/skills/)
+- [Modern Go Guidelines](https://github.com/JetBrains/go-modern-guidelines/)
+- [Ponytail](https://github.com/DietrichGebert/ponytail/)
+
+### AI Development
+
+- [OpenAI Developer Docs MCP](https://developers.openai.com/mcp/)
+
+### Web Development
+
+- [MDN MCP](https://developer.mozilla.org/en-US/mcp)
+- [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance-src/)
+- [Next.js DevTools MCP](https://github.com/vercel/next-devtools-mcp/)
+- [Vercel](https://github.com/vercel/vercel-plugin/)
+- [vercel/next.js](https://github.com/vercel/next.js/tree/canary/skills/)
+
+### Cloud Infrastructure
 
 - [Agent Toolkit for AWS](https://github.com/aws/agent-toolkit-for-aws/)
 - [Azure Skills](https://github.com/microsoft/azure-skills/)
-- [Azure DevOps](https://azure.microsoft.com/products/devops/)
-- [Codex for Claude Code](https://github.com/openai/codex-plugin-cc/)
 - [Google Cloud Well-Architected](https://github.com/google/skills/tree/main/plugins/cloud/google-cloud-well-architected/)
-- [Modern Go Guidelines](https://github.com/JetBrains/go-modern-guidelines/)
-- [Ponytail](https://github.com/DietrichGebert/ponytail/)
-- [OpenAI](https://github.com/openai/plugins/)
-- [Notion](https://github.com/openai/plugins/tree/main/plugins/notion/)
-- [Vercel](https://github.com/vercel/vercel-plugin/)
-- [Data](https://openai.com/business/plugins/data/)
-- [Product Design](https://openai.com/business/plugins/product-design/)
-- [tl;dv](https://chatgpt.com/plugins/plugin_asdk_app_69bca4c1b4f48191b616c7ab063eb17a/)
-- [Fal](https://chatgpt.com/plugins/asdk_app_6a19d5012d308191a00a48780f7dcdcc/)
-- [Tripo 3D](https://www.tripo3d.ai/)
-
-## ⚡️ Skill
-
-> [!NOTE]
-> Anthropic's `pdf` and `skill-creator` are excluded because they conflict with built-in skills.  
-> Custom skills from private repositories are excluded from this list.  
-
-### Community Skill
-
-- [anthropics/skills](https://github.com/anthropics/skills/)
-- [archify](https://github.com/tt-a1i/archify/tree/main/archify/)
-- [clone-website](https://github.com/JCodesMore/ai-website-cloner-template/tree/main/.agents/skills/clone-website/)
-- [diagram-design](https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design/)
-- [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills/)
-- [eli5](https://github.com/anthropics/claude-plugins-community/tree/main/eli5/skills/eli5/)
-- [emilkowalski/skills](https://github.com/emilkowalski/skills/) — `prototype` is installed as `emil-prototype` to preserve the existing skill.
-- [find-skills](https://github.com/vercel-labs/skills/tree/main/skills/find-skills/)
-- [frontend-slides](https://github.com/zarazhangrui/frontend-slides/)
-- [gh-stack](https://github.com/github/gh-stack/tree/main/skills/gh-stack/)
-- [google-cloud-solution-multi-agent-security](https://github.com/google/skills/tree/main/skills/cloud/google-cloud-solution-multi-agent-security/)
-- [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills/) — Names use hyphens for Codex; Stitch workflows require a configured Stitch MCP.
-- [hallmark](https://github.com/Nutlope/hallmark/tree/main/skills/hallmark/)
 - [hashicorp/agent-skills](https://github.com/hashicorp/agent-skills/tree/main/plugins/terraform/skills/)
-- [humanizer](https://github.com/blader/humanizer/)
-- [HyperFrames](https://github.com/heygen-com/hyperframes/)
-- [Impeccable](https://github.com/pbakaus/impeccable/)
-- [imozuru](https://github.com/MaryCache/imozuru/)
-- [jakubkrehel/skills](https://github.com/jakubkrehel/skills/)
-- [mattpocock/skills](https://github.com/mattpocock/skills/)
-- [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance-src/)
-- [natural-japanese](https://github.com/coji/natural-japanese/tree/main/skills/natural-japanese/)
-- [nihongo](https://github.com/AnIT012/nihongo/)
-- [no-ai-slop](https://github.com/petergyang/no-ai-slop/tree/main/skills/no-ai-slop/)
-- [openai/skills](https://github.com/openai/skills/)
-- [scroll-world](https://github.com/oso95/scroll-world/)
+
+### Security
+
+- [google-cloud-solution-multi-agent-security](https://github.com/google/skills/tree/main/skills/cloud/google-cloud-solution-multi-agent-security/)
 - [security-audit](https://github.com/cloudflare/security-audit-skill/)
-- [show-me](https://github.com/humanlayer/skills/tree/main/plugins/show-me/skills/show-me/)
-- [skill-doctor](https://github.com/warpdotdev/common-skills/tree/main/.agents/skills/skill-doctor/)
-- [stop-ai-slop-jp](https://github.com/iKora128/stop-ai-slop-jp/)
+
+### Product Design
+
+- [Product Design](https://openai.com/business/plugins/product-design/)
+
+### UI Design
+
+- [elayadesign/ai-design-skills](https://github.com/elayadesign/ai-design-skills/)
+- [hallmark](https://github.com/Nutlope/hallmark/tree/main/skills/hallmark/)
+- [Impeccable](https://github.com/pbakaus/impeccable/)
+- [jakubkrehel/skills](https://github.com/jakubkrehel/skills/)
 - [taste-skill](https://github.com/Leonxlnx/taste-skill/)
 - [ui-taste](https://www.skills.sh/site/uizze.sh/ui-taste)
 - [ui-ux-pro-max](https://github.com/nextlevelbuilder/ui-ux-pro-max-skill/)
-- [unslop](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop/)
-- [vercel/next.js](https://github.com/vercel/next.js/tree/canary/skills/)
+
+### UI Prototyping
+
+- [clone-website](https://github.com/JCodesMore/ai-website-cloner-template/tree/main/.agents/skills/clone-website/)
+- [emilkowalski/skills](https://github.com/emilkowalski/skills/) — `prototype` is installed as `emil-prototype` to preserve the existing skill.
+- [google-labs-code/stitch-skills](https://github.com/google-labs-code/stitch-skills/) — Names use hyphens for Codex; Stitch workflows require a configured Stitch MCP.
+
+### UI Components
+
+- [shadcn MCP](https://ui.shadcn.com/docs/mcp/)
+
+### Web Animation
+
+- [scroll-world](https://github.com/oso95/scroll-world/)
+
+### Diagrams
+
+- [archify](https://github.com/tt-a1i/archify/tree/main/archify/)
+- [diagram-design](https://github.com/cathrynlavery/diagram-design/tree/main/skills/diagram-design/)
+- [draw.io MCP](https://github.com/jgraph/drawio-mcp/)
+
+### Presentations
+
+- [frontend-slides](https://github.com/zarazhangrui/frontend-slides/)
+
+### Visual Explanations
+
+- [eli5](https://github.com/anthropics/claude-plugins-community/tree/main/eli5/skills/eli5/)
+- [show-me](https://github.com/humanlayer/skills/tree/main/plugins/show-me/skills/show-me/)
 - [visual-explainer](https://github.com/nicobailon/visual-explainer/)
+
+### Media Generation
+
+- [Fal](https://chatgpt.com/plugins/asdk_app_6a19d5012d308191a00a48780f7dcdcc/)
+
+### Video Production
+
+- [HyperFrames](https://github.com/heygen-com/hyperframes/)
+
+### 3D Modeling
+
+- [Tripo 3D](https://www.tripo3d.ai/)
+
+### Research
+
+- [imozuru](https://github.com/MaryCache/imozuru/)
+
+### Writing
+
+- [humanizer](https://github.com/blader/humanizer/)
+- [no-ai-slop](https://github.com/petergyang/no-ai-slop/tree/main/skills/no-ai-slop/)
+- [unslop](https://github.com/cursor/plugins/tree/main/pstack/skills/unslop/)
+
+### Japanese Writing
+
+- [natural-japanese](https://github.com/coji/natural-japanese/tree/main/skills/natural-japanese/)
+- [nihongo](https://github.com/AnIT012/nihongo/)
+- [stop-ai-slop-jp](https://github.com/iKora128/stop-ai-slop-jp/)
 - [yomiyasu](https://github.com/nanaism/yomiyasu/)
 
-## 🔌 MCP
+### Knowledge Management
 
-- [draw.io MCP](https://github.com/jgraph/drawio-mcp/)
-- [MDN MCP](https://developer.mozilla.org/en-US/mcp)
-- [Next.js DevTools MCP](https://github.com/vercel/next-devtools-mcp/)
-- [OpenAI Developer Docs MCP](https://developers.openai.com/mcp/)
-- [shadcn MCP](https://ui.shadcn.com/docs/mcp/)
+- [Notion](https://github.com/openai/plugins/tree/main/plugins/notion/)
+
+### Meetings
+
+- [tl;dv](https://chatgpt.com/plugins/plugin_asdk_app_69bca4c1b4f48191b616c7ab063eb17a/)
+
+### Data Analysis
+
+- [Data](https://openai.com/business/plugins/data/)
 
 ## 💻 Programming Language
 
