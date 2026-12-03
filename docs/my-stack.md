@@ -155,6 +155,8 @@
 
 ### Meetings
 
+- [ChatGPT Meetings](https://help.openai.com/en/articles/20001546-the-meetings-plugin-in-chatgpt)
+- [Claude Meetings](https://claude.com/resources/articles/claude-meetings) — Built into Claude.
 - [tl;dv](https://chatgpt.com/plugins/plugin_asdk_app_69bca4c1b4f48191b616c7ab063eb17a/)
 
 ### Data Analysis
