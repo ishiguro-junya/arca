@@ -206,6 +206,9 @@ class YoutubeHostTests(unittest.TestCase):
         asked = []
 
         def yt_dlp(cmd, **kwargs):
+            if "--sub-langs" not in cmd:
+                # 字幕の一覧を調べる呼び出し。ここでは字幕を持たない動画として答える
+                return subprocess.CompletedProcess(cmd, 0, "{}\t{}\n", "")
             asked.append(cmd[cmd.index("--sub-langs") + 1])
             return subprocess.CompletedProcess(cmd, 0, "Talk\tSpeaker\t20220820\ten,all\n", "")
 
@@ -322,7 +325,7 @@ class OutputSafetyTests(unittest.TestCase):
         self.assertIn(r"[d \[e\]](https://example.test/ok%20%281%29)", text)
 
     def test_source_names(self):
-        for name in ("a?b", "a*b", "a<b", 'a"b', "a|b", "report‮gpj.md"):
+        for name in ("a?b", "a*b", "a<b", 'a"b', "a|b", "report\u202egpj.md"):
             with self.subTest(name=name):
                 self.assertFalse(fetch.valid_source_name(name))
 
@@ -619,7 +622,7 @@ class DeepSeekSplitReviewTests(unittest.TestCase):
     def test_bidi_controls_are_removed(self):
         for module in (fetch, watch, chain):
             with self.subTest(module=module.__name__):
-                self.assertEqual(module.clean("abc‮def​g﻿"), "abc def g")
+                self.assertEqual(module.clean("abc\u202edef\u200bg\ufeff"), "abc def g")
                 # 絵文字の並びや一部の文字に要る ZWJ・ZWNJ は残す
                 self.assertEqual(module.clean("a‍b‌c"), "a‍b‌c")
 

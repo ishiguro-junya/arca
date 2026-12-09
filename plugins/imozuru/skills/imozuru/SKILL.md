@@ -24,6 +24,7 @@ description: "芋づる式の調査・未知の分野のキャッチアップ・
 
 - 原典・分野・手法を調べる依頼では [調査手順](references/research.md) を読む。
   最低1周の原文取得と追跡を行い、終了条件まで進める。
+  英語・日本語以外の言語圏に一次資料が集まる場合は [多言語の探索手順](references/multilingual.md) も使う。
 - 「新着」「今週の記事」「imozuru watch」の依頼では [新着確認](references/watch.md) を読む。
   1回の確認と継続監視を区別する。
 - 調査が終了したら [レポート作成](references/reporting.md) に従い、抜き書き・詳細レポート・ダッシュボードを作る。

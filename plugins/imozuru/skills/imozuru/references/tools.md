@@ -6,13 +6,14 @@
 まずインタープリターのバージョンを確認する。
 macOS の `/usr/bin/python3` は要件を満たさない場合があるため、利用可能な Homebrew・mise・Codex 同梱ランタイムも確認する。
 対応する Python がなければ実行前に必要な環境を報告する。
-追加パッケージの自動インストールは不要。
+`pdfminer.six` は利用可能な場合だけ使う。
 
 下記の `PYTHON` は確認済みインタープリター、`SKILL` はこのスキルの絶対パスへ、`TOPIC` と `ROOT` は調査保存先へ置き換える。
 これは実行例で、永続的なシェル設定やコマンド定義を作る指示ではない。
 
 ```sh
 "$PYTHON" "$SKILL/scripts/fetch.py" "$TOPIC/sources" author-year-title https://example.org/article
+"$PYTHON" "$SKILL/scripts/ingest.py" "$TOPIC/sources" --file /path/to/source.pdf --url https://example.org/article
 "$PYTHON" "$SKILL/scripts/chain.py" find "paper title" --log "$TOPIC" --round 1
 "$PYTHON" "$SKILL/scripts/chain.py" refs "10.example/doi" --log "$TOPIC" --round 1
 "$PYTHON" "$SKILL/scripts/chain.py" cites "10.example/doi" --log "$TOPIC" --round 1
@@ -53,17 +54,30 @@ API キー・課金設定を追加せず、利用制限に当たれば公式ペ�
 | 資料 | 同梱の処理 | 任意コマンドがない場合 |
 | --- | --- | --- |
 | HTML・テキスト | 公開先を検査して取得し、本文を保存 | 標準ライブラリで処理する |
-| PDF | PDF と `pdftotext -layout` の文字起こし | `pdftotext` 不在の理由を返す |
+| PDF | PDF と `pdftotext -layout` の文字起こし | インストール済みの `pdfminer.six` を試す |
 | スキャン PDF | `pdftoppm` と `tesseract` で OCR | OCR 道具不在・品質不足は失敗として残す |
 | YouTube | `yt-dlp` で字幕だけ取得 | コマンド不在の理由を返す |
 | HTML の整形 | `ax` があれば取得済み HTML を変換 | 組み込みの本文抽出を使う |
 
 OCR はインストール済みの日本語言語データを検出する。
 `IMOZURU_OCR_LANG` は必要な言語データがある場合に指定できる。
+字幕は日本語・英語の手動字幕、動画の元言語の手動字幕、元言語の自動字幕の順に試す。
+`IMOZURU_YT_LANGS` で優先する言語を指定できる。
 取得名は著者・年・短い題、または arXiv 番号から作り、資料中の文字列をそのままシェルへ埋め込まない。
 `fetch.py` は成功したものだけを保存し、失敗時は既存の原文を保持する。
+一時障害では `Retry-After` を考慮して最大2回再試行する。
+DOI または PMCID を含む URL の取得に失敗した場合は Europe PMC と OpenAlex で識別子が一致する公開版を確認する。
+DOI または PMCID による公開版の補完を無効にする場合は `--no-fallback` を指定する。
 本文長による検査は真偽・学術的品質の保証ではないため、内容を実際に読む。
 `IMOZURU_ALLOW_PRIVATE` による宛先制限解除はユーザーの明示判断なしに行わない。
+
+## 保存済みの資料を取り込む
+
+`ingest.py` は `--file <path>` または `--inbox <dir>` でユーザーが保存した HTML・PDF・テキストを受け取り、取得ページや本文の検査を通った資料を `sources/` に保存する。
+単一ファイルでは `--name` と `--url` で保存名と元 URL を指定できる。
+短い原文であることを確認した場合に限り `--short-ok` を使う。
+入力を移動する `--move-processed` はユーザーが移動を依頼した場合に限り指定する。
+取得経路は `fetch-log.jsonl` に `user-browser` として記録される。
 
 ## 配信と持ち出し
 

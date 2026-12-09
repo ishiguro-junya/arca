@@ -29,6 +29,7 @@ import os
 import re
 import sys
 import tempfile
+import unicodedata
 from functools import lru_cache
 from pathlib import Path, PureWindowsPath
 from urllib.parse import urlsplit
@@ -42,10 +43,30 @@ OLD_STATUS = {"付いた": "根拠あり", "一部だけ": "一部のみ", "付�
 # 前後に見せる行数。抜き書きがどんな流れの中にあったかを、ページの中で開いて確かめられるように。
 CONTEXT_LINES = 6
 
+# 負号として扱う字。PDF は U+2212 を、和文は全角の U+FF0D を、組版された英文は en dash（U+2013）を使うことがある
+MINUS = ("-", "\u2212", "\uff0d", "\u2013")
+# 符号つきの数の始まり。「.」だけでは数にしない（「- .NET 8」の「.NET」を負号の後ろと見なさない）
+SIGNED_NUMBER = re.compile(r"[.．]?\d")
+# 負号の直前にこの字があれば、語の中のハイフンか範囲（COVID-19・18-65・50%–60%・行末で切った「period-」）として扱う。
+# 和文の「気温は－5度」を通さないよう、仮名や漢字は含めない。
+# アクセント付きのラテン文字（é・ü・ñ）・ギリシャ文字・キリル文字は、英数字と同じ語の字として数える
+# （「Covid‑19」と同じく「año-5」の「-」は語の中のハイフンで、負号ではない）。
+# ラテン文字の範囲から乗算記号 ×（U+00D7）と除算記号 ÷（U+00F7）は除く（「2×−5」の「−」は負号）。
+# ベトナム語や大文字のエスツェットを含む拡張ラテン文字（U+1E00〜1EFF）は追加する（「thế-5」の「-」は語の中のハイフン）
+WORD_CHAR = re.compile(r"[A-Za-z0-9０-９Ａ-Ｚａ-ｚ%％°\u00c0-\u00d6\u00d8-\u00f6\u00f8-\u024f\u1e00-\u1eff\u0370-\u03ff\u0400-\u04ff]")
+# 照合に落ちたときの案内。行番号のずれと思って行を直しても通らないので、負号の決まりをここで知らせる
+MINUS_HINT = ("数で始まる抜き書きは、原文でその直前に負号やダッシュ（-・−・－・–）があれば、その記号ごと写す。"
+              "数で始まる箇条書きの項目も「- 」ごと写す（負号と見分けられないため）")
+
 
 def norm(s: str) -> str:
-    """照合用に空白・改行・箇条書きの印をそろえる。文字そのものは変えない。"""
-    s = re.sub(r"(?m)^\s*[-*]\s+", " ", s)
+    """照合用に空白・改行・箇条書きの印をそろえる。文字の意味は変えない。
+    数が続く行頭の「- 」は負号かもしれないため残す（#19）。
+    先頭で NFC にそろえるのは、仏・独・西・韓の原文が é を「e＋結合アクセント」の分解形で持つことがあり、
+    抜き書きの合成形と見た目が同じなのに一致しなくなるため。NFKC にしないのは、全角と半角・
+    上付きの数字などを同じにすると、別の文字の引用まで通してしまうため"""
+    s = unicodedata.normalize("NFC", s)
+    s = re.sub(r"(?m)^\s*(?:\*|-(?!\s*[.．]?\d))\s+", " ", s)
     return re.sub(r"\s+", " ", s).strip()
 
 
@@ -76,21 +97,53 @@ def verify(src_dir: Path, q: dict) -> tuple[bool, list[str], int, int]:
     start = max(1, first - 2)
     end = min(len(lines), last + 2)
     # ここから先は、検査を通った first・last だけを使う
-    region = norm(" ".join(lines[start - 1:end]))
+    # スペースでつないでから整えると、行頭の印は1行目のものしか消えない。2行目より後の「- 」が残り、
+    # 箇条書きにまたがる抜き書きが落ちた（penpenguin の記事・2026-10-17）。
+    # Markdown の原文に限り、行ごとに印を消した形でも照らす。Markdown の行頭の「- 」はリストの印で、
+    # HTML から起こした .md は段落が1行にまとまる。従来の形を残すのは、印ごと写した前からの抜き書きを落とさないため。
+    # 行頭の「- 」は負号のことがあり、消すと「- 5 mg」を「5 mg」と写した抜き書きまで通る（2026-10-26 のレビュー）。
+    # 拡張子では見分けられない。fetch.py は text/plain も .md で保存し、「- 5 mg」は Markdown としても
+    # 負号か印か決まらない（#19）。そこで norm() は数字の前の「- 」を消さず、_in_order() は負号の直後から
+    # 始まる抜き書きを通さない。数字で始まる項目は「- 」ごと写さないと照合できないが、符号を落とすよりよい
+    window = lines[start - 1:end]
+    regions = [norm(" ".join(window))]
+    if path.suffix.lower() == ".md":
+        regions.append(norm("\n".join(window)))
     # 2段組の PDF は左右の段が1行に混ざり、何行かにまたがる文はそのままでは照合できない
     # （Yoshida 2008 で起きた）。抜き書きを「…」で区切れば、区切りごとに順に照らす。
     # 区切りはページにも「…」として残るので、省いたことが読む人に見える。
     pieces = [norm(p) for p in q["text"].split("…") if norm(p)]
-    ok, pos = bool(pieces), 0
-    for piece in pieces:
-        at = region.find(piece, pos)
-        if at < 0:
-            ok = False
-            break
-        pos = at + len(piece)
+    ok = bool(pieces) and any(_in_order(pieces, region) for region in regions)
     c0 = max(1, q["line"] - CONTEXT_LINES)
     c1 = min(len(lines), last + CONTEXT_LINES)
     return ok, lines[c0 - 1:c1], c0, c1
+
+
+def _in_order(pieces: list[str], region: str) -> bool:
+    """区切りがどれも、前の区切りより後ろに region の中で現れるか。
+    数で始まる区切りは、負号の直後の位置では数えない（「- 5 mg」の中の「5 mg」を通さない・#19）"""
+    signed = [bool(SIGNED_NUMBER.match(p)) for p in pieces]
+    pos = 0
+    for piece, number in zip(pieces, signed):
+        at = region.find(piece, pos)
+        while at >= 0 and number and _after_minus(region, at):
+            at = region.find(piece, at + 1)
+        if at < 0:
+            return False
+        pos = at + len(piece)
+    return True
+
+
+def _after_minus(region: str, at: int) -> bool:
+    """region の at の直前（空白を除く）が負号か。英数字の直後のハイフンは語の一部なので負号にしない"""
+    head = region[:at].rstrip()
+    if not head.endswith(MINUS):
+        return False
+    # 空白をはさむ en dash は範囲（2019 – 2020）か挿入のダッシュ。負号の en dash は数に接する（–0.5）。
+    # ハイフンは空白があっても負号とする（Markdown の「- 5 mg」・#19）
+    if head.endswith("\u2013") and len(head) != at:
+        return False
+    return not WORD_CHAR.fullmatch(head[-2:-1] or " ")
 
 
 def esc(s: str) -> str:
@@ -261,7 +314,7 @@ def quote_html(src_dir: Path, q: dict, ctx: list[str], c0: int) -> str:
     parts = ['<figure class="quote">']
     if q.get("who"):
         parts.append(f'<div class="who">{esc(q["who"])}</div>')
-    parts.append(f'<blockquote{skin.lang_attr(q["text"])}>{esc(q["text"])}</blockquote>')
+    parts.append(f'<blockquote{skin.lang_attr(q["text"], q.get("lang"))}>{esc(q["text"])}</blockquote>')
     if q.get("ja"):
         parts.append(f'<p class="ja"><span class="tag">訳</span>{esc(q["ja"])}</p>')
     meta = [f'<code>{esc(loc)}</code>']
@@ -273,7 +326,7 @@ def quote_html(src_dir: Path, q: dict, ctx: list[str], c0: int) -> str:
     if q.get("context_note"):
         meta.append(f'<span class="cn">{esc(q["context_note"])}</span>')
     parts.append(f'<figcaption>{" ".join(meta)}</figcaption>')
-    parts.append(f'<details><summary>前後を読む（{c0}〜{c0 + len(ctx) - 1}行）</summary><pre{skin.lang_attr(" ".join(ctx))}>{ctx_html}</pre></details>')
+    parts.append(f'<details><summary>前後を読む（{c0}〜{c0 + len(ctx) - 1}行）</summary><pre{skin.lang_attr(" ".join(ctx), q.get("lang"))}>{ctx_html}</pre></details>')
     parts.append("</figure>")
     return "\n".join(parts)
 
@@ -316,17 +369,20 @@ def main() -> int:
     data = json.loads((topic / "extracts.json").read_text(encoding="utf-8"))
     src = topic / "sources"
 
-    bad, rendered = [], {}
+    bad, rendered, signed_bad = [], {}, False
     groups = [("claims", c) for c in data["claims"]] + [("dis", d) for d in data.get("disagreements", [])]
     for _, g in groups:
         for q in g.get("quotes", []):
             ok, ctx, c0, _ = verify(src, q)
             if not ok:
                 bad.append(f"{q['file']}:{q['line']}  「{q['text'][:40]}…」")
+                signed_bad = signed_bad or any(SIGNED_NUMBER.match(norm(p)) for p in q["text"].split("…"))
             rendered[id(q)] = (ctx, c0)
     if bad:
         print("原文に見つからない抜き書きがある（言い換えか、行番号のずれ）:")
         print("\n".join("  " + b for b in bad))
+        if signed_bad:  # 行番号のずれや言い換えで落ちたときにまで出すと、原因を取り違える
+            print(MINUS_HINT)
         return 1
     total = sum(len(g.get("quotes", [])) for _, g in groups)
     print(f"照合 OK: 抜き書き {total} 件がすべて原文のとおり")

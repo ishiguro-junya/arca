@@ -7,6 +7,7 @@ import json
 import sys
 import tempfile
 import unittest
+from datetime import datetime
 from pathlib import Path
 from unittest.mock import patch
 
@@ -173,7 +174,13 @@ class DigestTests(unittest.TestCase):
                 victim = self.topic.parent / f"keep-{name}.txt"
                 victim.write_text("Keep", encoding="utf-8")
                 planted = self.topic / f".{name}.html.tmp"
-                planted.symlink_to(victim)
+                try:
+                    planted.symlink_to(victim)
+                except OSError as exc:
+                    # 飛ばすのは、管理者でない Windows で権限が無いとき（WinError 1314）だけ。ほかの失敗は落とす
+                    if getattr(exc, "winerror", None) != 1314:
+                        raise
+                    self.skipTest(f"Symlinks unavailable: {exc}")
                 build()
                 self.assertEqual(victim.read_text(encoding="utf-8"), "Keep")
                 self.assertTrue(planted.is_symlink())
@@ -253,6 +260,7 @@ class FetchLogTests(unittest.TestCase):
             rows = [json.loads(l) for l in (sources.parent / "fetch-log.jsonl").read_text().splitlines()]
             self.assertEqual(rows[0]["status"], "FAIL")
             self.assertEqual(rows[0]["url"], "file:///etc/passwd")
+            self.assertIsNotNone(datetime.fromisoformat(rows[0]["at"]).tzinfo)  # 並べ替えに使う時刻
             self.assertEqual(list(sources.iterdir()), [])
 
     def test_fetch_log_is_skipped_outside_a_sources_folder(self):

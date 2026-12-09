@@ -2,6 +2,7 @@
 
 import importlib.util
 import json
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +13,24 @@ SCRIPTS = Path(__file__).resolve().parents[1] / "skills/imozuru/scripts"
 spec = importlib.util.spec_from_file_location("dash", SCRIPTS / "dashboard.py")
 dash = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(dash)
+
+# Windows でシンボリックリンクを作る権限が無いときのエラー番号と、フォルダ名に使えない文字を含むときのエラー番号
+WINERROR_PRIVILEGE_NOT_HELD = 1314
+WINERROR_INVALID_NAME = 123
+
+
+def symlink_or_skip(test, link, target, **kwargs):
+    """シンボリックリンクを作る。作れない環境（管理者でない Windows など）では、その試験を飛ばす。"""
+    try:
+        link.symlink_to(target, **kwargs)
+    except NotImplementedError as exc:
+        test.skipTest(f"Symlinks unavailable: {exc}")
+    except OSError as exc:
+        # 飛ばすのは権限が無いとき（WinError 1314）だけ。ほかの失敗は試験の準備の誤りなので落とす
+        if getattr(exc, "winerror", None) != WINERROR_PRIVILEGE_NOT_HELD:
+            raise
+        test.skipTest(f"Symlinks unavailable: {exc}")
+
 
 RUNS = """| 日付 | 話題 | 型 | 回した人 | 調査を区切った理由 | 周 | 原文 | 感覚と合った？ |
 |---|---|---|---|---|---|---|---|
@@ -82,14 +101,14 @@ class DashboardTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             outside = Path(tmp)
             (outside / "map.md").write_text("問い: 外部の秘密\n", encoding="utf-8")
-            (self.root / "linked-topic").symlink_to(outside, target_is_directory=True)
+            symlink_or_skip(self, self.root / "linked-topic", outside, target_is_directory=True)
             topics = dash.collect(self.root, [])
             self.assertNotIn("linked-topic", [t["slug"] for t in topics])
             self.assertEqual(self.request("/linked-topic/map.md?k=kk")[0], 404)
             for name in ("map.md", "log.md", "digest.html", "report.html", "queries.jsonl", "digest.json"):
                 path = self.root / "new-topic" / name
                 path.unlink(missing_ok=True)
-                path.symlink_to(outside / "map.md")
+                symlink_or_skip(self, path, outside / "map.md")
             topics = dash.collect(self.root, [])
             topic = next(t for t in topics if t["slug"] == "new-topic")
             self.assertEqual(topic["question"], "")
@@ -117,7 +136,7 @@ class DashboardTests(unittest.TestCase):
                 dest = Path(tmp) / "bundle"
                 target = dest / relative
                 target.parent.mkdir(parents=True, exist_ok=True)
-                target.symlink_to(outside if relative in (".", "new-topic") else marker)
+                symlink_or_skip(self, target, outside if relative in (".", "new-topic") else marker)
                 topics = dash.collect(self.root, [])
                 with self.assertRaisesRegex(ValueError, "シンボリックリンク"):
                     dash.write_bundle(topics, self.root, dest)
@@ -136,7 +155,7 @@ class DashboardTests(unittest.TestCase):
             outside = Path(tmp) / "secret"
             outside.write_text("変えない", encoding="utf-8")
             old_tmp = self.root / ".index.html.tmp"
-            old_tmp.symlink_to(outside)
+            symlink_or_skip(self, old_tmp, outside)
             with patch("sys.argv", ["dashboard.py", str(self.root)]), contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(dash.main(), 0)
             index = self.root / "index.html"
@@ -214,7 +233,16 @@ class DashboardTests(unittest.TestCase):
     def test_unsafe_slugs_cannot_enter_current_item_css(self):
         import re
         for slug in ('bad"].on{color:red}', "<style>", "bad\\slug", "bad name"):
-            (self.root / slug).mkdir()
+            # Windows ではフォルダ名に " や < を使えず、\ は区切りになる。その OS で作れない名前の調査は
+            # 現れようがないので作らずに進む（\ を区切りとして作ると、安全な名前の bad ができてしまう）
+            if os.sep in slug or (os.altsep and os.altsep in slug):
+                continue
+            try:
+                (self.root / slug).mkdir()
+            except OSError as exc:
+                if getattr(exc, "winerror", None) != WINERROR_INVALID_NAME:
+                    raise
+                continue
         topics = dash.collect(self.root, [])
         self.assertEqual({t["slug"] for t in topics}, {"new-topic", "empty-topic"})
         malicious = 'x</style><script>alert(1)</script>"'
@@ -253,6 +281,36 @@ class DashboardTests(unittest.TestCase):
         # 「回した人」の列が無い行も列をずらさずに読み、見張りの行より掘った行を使う
         self.assertEqual(t["run"]["周"], "2")
         self.assertEqual(t["reason_class"], "論点充足")
+
+    def test_same_day_topics_are_newest_first(self):
+        """同じ日の調査は、始めた時刻（最初に保存した原文）の新しい順。slug の順には引きずられない。"""
+        base = 1_800_000_000
+        for slug, hour, has_sources in (("a-late", 20, True), ("z-early", 9, True), ("m-noon", 12, False)):
+            t = self.root / slug
+            (t / "sources").mkdir(parents=True)
+            (t / "log.md").write_text("# log\n\n## 0周目（2026-10-28）\n", encoding="utf-8")
+            (t / "map.md").write_text("# map\n", encoding="utf-8")
+            later = base + 23 * 3600  # map.md と log.md は調べるあいだ書き足すので、始めた時刻より後になる
+            os.utime(t / "log.md", (later, later))
+            os.utime(t / "map.md", (base + hour * 3600, base + hour * 3600) if not has_sources else (later, later))
+            if has_sources:
+                for i, name in enumerate(("first.md", "second.md")):
+                    (t / "sources" / name).write_text("x", encoding="utf-8")
+                    stamp = base + hour * 3600 + i * 600
+                    os.utime(t / "sources" / name, (stamp, stamp))
+        order = [t["slug"] for t in dash.collect(self.root, []) if t["date"] == "2026-10-28"]
+        self.assertEqual(order, ["a-late", "m-noon", "z-early"])
+        # clone やコピーはファイルの時刻を新しくする。取得の記録に時刻があれば、早いほうの記録の時刻で並ぶ
+        for name in ("first.md", "second.md"):
+            os.utime(self.root / "z-early" / "sources" / name, (base + 30 * 3600, base + 30 * 3600))
+        order = [t["slug"] for t in dash.collect(self.root, []) if t["date"] == "2026-10-28"]
+        self.assertEqual(order[0], "z-early")  # ファイルの時刻だけなら一番上に来る
+        # base は 2027-01-15T08:00Z。記録の時刻は base+9時間＝元どおり一番下
+        (self.root / "z-early" / "fetch-log.jsonl").write_text(
+            '{"status": "OK", "at": "2027-01-15T17:00:00+00:00"}\n["not a row"]\n'
+            '{"status": "FAIL", "at": "broken"}\n', encoding="utf-8")
+        order = [t["slug"] for t in dash.collect(self.root, []) if t["date"] == "2026-10-28"]
+        self.assertEqual(order, ["a-late", "m-noon", "z-early"])
 
     def test_topic_without_records_is_marked_not_zero(self):
         t = self.collect()["empty-topic"]
