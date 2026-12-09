@@ -55,6 +55,7 @@ Follow explicit user instructions, then these guidelines, then skill guidance, s
 - When a code change alters specifications, usage, external interfaces, build procedures, or operational procedures, update the relevant documentation in the same change.
 - When writing technical documentation, assume the reader knows software development basics and is new to the project, unless a different audience is specified.
   Explain the purpose, prerequisites, and project-specific terms the reader needs.
+- Do not create or update `THIRD_PARTY_NOTICES.md`.
 - When adding a versioned dependency, including a package, plugin, tool, or Docker image, use the latest stable version verified from official sources unless a stated constraint prevents it.
 - Refer to configuration files for dependency and bundled-tool versions; state a version only when explaining version-specific constraints or identifying the release of a commit-pinned GitHub Action.
 - Before adding a persistent script or command definition, explain its purpose and why existing definitions or a direct command are insufficient, then obtain approval unless already given.
