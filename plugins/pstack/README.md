@@ -119,18 +119,18 @@ node --test skills/statechart/scripts/test/statechart.test.mjs
 
 ## 今回の更新
 
-2026-10-26 に公式ソースを確認し、Codex 版を更新しました。
+[上流のソース](https://github.com/cursor/plugins/tree/aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb/pstack) から、次の変更を取り込みました。
 
-- `ketchup-video` は、作業状況を短い無音動画で説明します。
-- `statechart` は、TLA+ モデルと状態遷移図を相互に扱い、不具合に至る経路を図示します。
-- `maintain-formal-verification-skill` は、コード変更後の形式検証のずれを点検・修正します。
-- `sharpen` は、依頼文を改善して返す用途に変更され、依頼の実行は行いません。
-- PR 監視の待機時間、fork の同名ブランチの識別、作業管理での有効な PR の選択、計画書のコード表記の判定を修正しました。
-- `reflect` の変更先を事前に示し、インストール済みキャッシュを直接編集しないようにしました。
+- `no-prose` は、エージェント向け文書を監査し、コードやチェックで強制できるルールを特定します。
+- `reframe` は、構想に対応する専門用語を実例で確認し、その用語で説明文を再構成します。
+- `sharpen` は、実験で判断できる選択肢を検証するよう依頼文を調整します。
+- Eval 手順は、対照条件、事前に定めた判定基準、決定的なチェック、ブラインド評価を扱います。
 
 ## 上流の更新
 
-移植元コミット、対象ファイルのハッシュ、除外範囲は [upstream.json](upstream.json) に記録しています。
+初期の移植元コミット、その後の部分移植、対象ファイルのハッシュ、除外範囲は [upstream.json](upstream.json) に記録しています。
+Codex 版は Node.js・TLA+ 版の `statechart` と、`orchestrate`・`check-plan` の実行手順を使用します。
+上流との差分には Bun・Lean 版の `statechart`、ワーカーの起動方式とモデル設定、整理・削除された調査やレビューの参照資料が含まれます。
 更新時はそのコミットと更新先の公式ソースを比較し、スキル、参照、手順集、補助ツール、ライセンスの差分を確認します。
 Codex 用の実行契約、モデル設定、明示呼び出し設定、履歴照合、キャッシュ、権限の扱いを維持しながら取り込みます。
 追加・削除されたスキルと参照の整合を確認し、影響するテストと実行シナリオを再検証してから来歴とプラグインのバージョンを更新します。
@@ -165,9 +165,11 @@ Codex 用の実行契約、モデル設定、明示呼び出し設定、履歴�
 | maintain-verification-skill | [SKILL.md](skills/maintain-verification-skill/SKILL.md) |
 | maintain-formal-verification-skill | [SKILL.md](skills/maintain-formal-verification-skill/SKILL.md) |
 | no-comments | [SKILL.md](skills/no-comments/SKILL.md) |
+| no-prose | [SKILL.md](skills/no-prose/SKILL.md) |
 | poteto-help | [SKILL.md](skills/poteto-help/SKILL.md) |
 | poteto-mode | [SKILL.md](skills/poteto-mode/SKILL.md) |
 | recall | [SKILL.md](skills/recall/SKILL.md) |
+| reframe | [SKILL.md](skills/reframe/SKILL.md) |
 | reflect | [SKILL.md](skills/reflect/SKILL.md) |
 | setup-pstack | [SKILL.md](skills/setup-pstack/SKILL.md) |
 | sharpen | [SKILL.md](skills/sharpen/SKILL.md) |

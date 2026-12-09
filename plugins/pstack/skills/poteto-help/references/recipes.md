@@ -8,6 +8,7 @@ Informal wording works.
 - `/poteto-mode read <thread>. restate the underlying issue in your own words, in plain english.`
 - `/in-your-own-words <long or messy ask>`
 - `/sharpen <the prompt you’re about to send>`
+- `Use /reframe to find the expert terms for <what you are building> and rewrite its description.`
 - `/poteto-mode investigate why <symptom>. give me what we know, what data you used, and your best hypotheses. don't change any code yet.`
 - `use /how to understand <subsystem>. then use /why to find out why it broke recently.`
 - `/recall my work on <topic> from last week, then read <issue>.`
@@ -35,6 +36,7 @@ Informal wording works.
 ## Review and ship
 
 - `/interrogate the whole branch, but skeptically. don't change anything yet. no nitpicks unless it's a real bug or regression.` Read the dismissals too.
+- `Use /no-prose to audit <agent-facing docs> for rules that existing checks enforce or could enforce.`
 - `/create-formal-verification-skill prove <property> holds in <module>, even when <steps> interleave or retry.`
   After merges or refactors in that code, use `/maintain-formal-verification-skill`.
 - `/swarm check every package under <dir> against its check script. one worker per package. one report.`

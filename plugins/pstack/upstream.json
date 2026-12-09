@@ -14,7 +14,7 @@
     "pstack/docs/harness",
     "pstack/assets"
   ],
-  "skills": 57,
+  "skills": 59,
   "playbooks": 23,
   "source_files": {
     "pstack/skills/architect/SKILL.md": "31f8e97a52bfa5432edd61f68ade2a8632ef0bacbc2d2a6802d7a0e6821944ac",
@@ -198,5 +198,26 @@
     "Statechart test fixtures canonicalize macOS temporary paths, accept localized JVM diagnostics, and skip Linux-only LD_PRELOAD cases elsewhere"
   ],
   "checked_at": "2026-10-26",
-  "upstream_version": "0.15.32"
+  "upstream_version": "0.15.32",
+  "partial_updates": [
+    {
+      "commit": "aa9d1dfec8a1e0a24e6cd71fb4f85d8ce66e75cb",
+      "checked_at": "2026-12-09",
+      "upstream_version": "0.15.51",
+      "source_files": {
+        "pstack/skills/no-prose/SKILL.md": "95434ab1187858c5f8025a2186d8dbef1b0791d3ea184e246fc1e6b8bbb8d070",
+        "pstack/skills/poteto-help/SKILL.md": "6fe8944414549949da1f4ae23935c7b238a24c54a35b77314ce30d1a40614412",
+        "pstack/skills/poteto-help/references/recipes.md": "2ae5ce6cfd8724a23a01e95863768aa30f2128564327a5abb688a336f31727ce",
+        "pstack/skills/poteto-mode/playbooks/eval.md": "196940939bf05151705705e333ef73e12beabe8c362f4a4593aa69fe6705cb9f",
+        "pstack/skills/reframe/SKILL.md": "1e2e8a11da838c9169dae6fb71257041cf4e91d58862d1629354648b9bd458f3",
+        "pstack/skills/sharpen/SKILL.md": "aac4f8e6a1ffd70e3763314db37d3c2eb0cfea08bc63e98907aca6dae0343031"
+      },
+      "retained_codex_behavior": [
+        "Node.js and TLA+ statechart CLI, including its existing test corpus",
+        "Orchestrate playbook, orch store, and check-plan helper",
+        "Codex model routing, delegation, history lookup, and scoped workflows",
+        "Reference prompts and source investigation guides for existing skills"
+      ]
+    }
+  ]
 }

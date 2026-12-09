@@ -1,0 +1,6 @@
+interface:
+  display_name: "reframe"
+  short_description: "Find verified expert terminology for a design"
+  default_prompt: "Use $reframe to identify the expert terms for what I am building and rewrite my description."
+policy:
+  allow_implicit_invocation: false

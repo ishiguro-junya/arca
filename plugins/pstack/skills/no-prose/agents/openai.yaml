@@ -1,0 +1,6 @@
+interface:
+  display_name: "no-prose"
+  short_description: "Audit agent-facing prose and evaluate its value"
+  default_prompt: "Use $no-prose to audit the agent-facing instructions in this scope."
+policy:
+  allow_implicit_invocation: false

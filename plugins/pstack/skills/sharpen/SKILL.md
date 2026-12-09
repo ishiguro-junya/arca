@@ -20,6 +20,7 @@ Before rewriting it, do four things:
 
 Then rewrite my prompt to ask for exactly that.
 
-Leave choices that are mine to make open instead of deciding them.
+When an experiment can resolve a choice within the task's scope, ask the agent to prototype the options and recommend one based on the result.
+Leave choices that depend on product priorities or personal preferences open for the user.
 
 Return the rewritten prompt without performing its task.

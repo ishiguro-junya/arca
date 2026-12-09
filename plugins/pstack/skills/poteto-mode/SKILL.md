@@ -123,7 +123,7 @@ Each leaf is the **principle-<title>** skill, with the title in kebab case, hyph
 **Meta**
 
 - **Encode Lessons in Structure.** You catch yourself writing the same instruction a second time.
-  Encode it as a lint, metadata flag, runtime check, or script instead of more text.
+  Use [the structural enforcement principle](../principle-encode-lessons-in-structure/SKILL.md).
 
 ## Autonomy
 
