@@ -2,8 +2,12 @@
 
 ## 🧭 AI Guideline
 
-See [AGENTS.md](./AGENTS.md) for the AI Guidelines.  
-We recommend installing AGENTS.md globally via a symbolic link.  
+See [AGENTS.md](./AGENTS.md) for the AI Guidelines.
+
+With the default Project instructions setting, Claude Code reads `AGENTS.md` directly when no project `CLAUDE.md` or `CLAUDE.local.md` applies. [Claude Code documentation](https://code.claude.com/docs/en/memory#agents-md)
+
+To apply these guidelines across projects, run the command for your tool from the Arca repository root.
+Claude Code reads user-wide instructions from `~/.claude/CLAUDE.md`.
 
 ```shell
 # Codex
@@ -13,10 +17,10 @@ ln -sfn "$(pwd)/AGENTS.md" ~/.codex/AGENTS.md
 ln -sfn "$(pwd)/AGENTS.md" ~/.claude/CLAUDE.md
 ```
 
-## 🧩 Codex Plugins
+## 🧩 Plugins
 
-- [imozuru](./plugins/imozuru/README.md): 原文をたどる調査・引用照合・新着確認の Codex 向け移植版。
-- [pstack](./plugins/pstack/README.md): Codex 向けの非公式移植版。
+- [imozuru](./plugins/imozuru/README.md) は、MaryCache の imozuru をベースにした、原文調査・引用照合・新着確認用の Codex プラグインです。
+- [pstack](./plugins/pstack/README.md) は、Lauren Tan の pstack をベースにした、実装・検証・レビューを進行する Codex プラグインです。
 
 ## 📚 Documents
 
