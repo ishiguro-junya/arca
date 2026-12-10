@@ -121,6 +121,8 @@ Follow explicit user instructions, then these guidelines, then skill guidance, s
 
 - Unless the user specifies another method, use `gh` from the outset for GitHub operations instead of the GitHub MCP.
   Run the required `gh` command directly; use `gh auth status` only if a failure indicates an authentication problem.
+- After pushing the final commit to GitHub, wait for all applicable CI checks for that commit SHA to pass before reporting completion.
+  Resolve CI failures within the authorized scope and repeat verification on the new final SHA after any corrective push.
 - When creating or updating a pull request that changes screen content or user interactions, attach Before/After screenshots or videos demonstrating the main changes in the pull request body.
   For new features or other changes without a meaningful Before, present After only, without explaining why Before is absent or After is included.
 - On pull request updates, reuse each Before or After capture that still accurately shows the corresponding implementation.
