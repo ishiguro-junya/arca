@@ -55,6 +55,11 @@ Follow explicit user instructions, then these guidelines, then skill guidance, s
 - When a code change alters specifications, usage, external interfaces, build procedures, or operational procedures, update the relevant documentation in the same change.
 - When writing technical documentation, assume the reader knows software development basics and is new to the project, unless a different audience is specified.
   Explain the purpose, prerequisites, and project-specific terms the reader needs.
+- In project documentation, describe the current specifications, design, and procedures.
+  Do not add dated or timestamped accounts of past events, including implementation timelines and decision histories.
+  Do not write Architecture Decision Records (ADRs) or add equivalent decision logs under other names.
+  Document rationale needed to understand the current design in the relevant specification or design document.
+  Use Git history to trace past changes.
 - Do not create or update `THIRD_PARTY_NOTICES.md`.
 - When adding a versioned dependency, including a package, plugin, tool, or Docker image, use the latest stable version verified from official sources unless a stated constraint prevents it.
 - Refer to configuration files for dependency and bundled-tool versions; state a version only when explaining version-specific constraints or identifying the release of a commit-pinned GitHub Action.
